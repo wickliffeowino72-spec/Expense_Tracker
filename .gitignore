@@ -1,0 +1,26 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Personal financial records
+data/expenses.json
+data/backups/
+
+# Temporary files
+data/*.tmp
+
+# Generated reports
+reports/expense_report.txt
+reports/expenses_*.csv
+
+# Environment variables
+.env
+# Old backup files
+data/backups_old
+
+# Generated CSV reports
+reports/expenses*.csv
