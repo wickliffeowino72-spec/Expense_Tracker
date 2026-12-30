@@ -18,9 +18,45 @@ class Expense:
 
     @classmethod
     def from_dict(cls, data):
+
+        cls.validate_amount(data["amount"])
+        cls.validate_text(data["category"], "Category")
+        cls.validate_text(data["description"], "Description")
+        cls.validate_date(data["date"])
+
         return cls(
             amount=data["amount"],
             category=data["category"],
             description=data["description"],
             expense_date=data.get("date")
+            
         )
+
+    @staticmethod
+    def validate_amount(amount):
+        if not isinstance(amount,(int,float)):
+            raise ValueError("Expense amount must be Numeric.")
+
+        if amount <= 0 :
+            raise ValueError("Expense amount must be greater than zero.")
+
+    @staticmethod
+    def validate_text(value, field_name):
+
+        if not isinstance(value, str):
+            raise ValueError(f"{field_name} must be text.")
+
+        if not value.strip():
+            raise ValueError(f"{field_name} cannot be empty.") 
+
+    @staticmethod
+    def validate_date(expense_date):
+
+        if not isinstance(expense_date, str):
+            raise ValueError("Expense date must be text.")
+
+        try:
+            date.fromisoformat(expense_date)
+
+        except ValueError:
+            raise ValueError("Invalid expense date. Use YYYY-MM-DD.")   

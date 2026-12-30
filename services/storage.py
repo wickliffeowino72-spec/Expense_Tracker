@@ -8,13 +8,22 @@ def backup_expenses():
     source = "data/expenses.json"
     destination = "data/backups/expenses_backup.json"
 
-    if os.path.exists(source):
+    try:
+
+        if not os.path.exists(source):
+            return True
 
         os.makedirs("data/backups", exist_ok=True)
 
         shutil.copy2(source, destination)
 
         print("Expense backup created successfully!")
+
+        return True
+
+    except OSError as error :
+        print(f"ERROR: Unable to create expense backup:{error}")
+        return False       
 
 
 def save_expenses(expenses):
@@ -24,16 +33,17 @@ def save_expenses(expenses):
     try:
         data = [expense.to_dict() for expense in expenses]
 
-        # Write updated data to temporary file
+        
         with open(temporary_file, "w") as file:
             json.dump(data, file, indent=4)
             file.flush()
             os.fsync(file.fileno())
 
-        # Back up original data
-        backup_expenses()
+        
+        if not backup_expenses():
+            raise OSError("Backup failed. Saving cancelled.")
 
-        # Replace original file
+        
         os.replace(temporary_file, original_file)
 
     except OSError as error:
@@ -48,26 +58,40 @@ def save_expenses(expenses):
 
         return False
 
-
     print("Expenses saved successfully!") 
     return True     
 
 def load_expenses():
 
-    try:
-        with open ("data/expenses.json", "r" ) as file:
-           data = json.load(file)
+        try:
+            with open ("data/expenses.json", "r" ) as file:
+                data = json.load(file)
 
-        return [Expense.from_dict(item)for item in data ]
+            if not isinstance(data, list):
+                raise ValueError("Invalid expenses file format.")
 
-    except FileNotFoundError:
-             
-             return[] 
-    except json.JSONDecodeError:
-         print("ERROR :Your expenses file is corrupted.")
-         print("Please repair or restore the file before continuing.")
+            expenses = []
 
-         raise
+            for index, item in enumerate(data, start = 1 ):
+
+                try:
+                    expense = Expense.from_dict(item)
+                    expenses.append(expense)
+
+                except (ValueError , TypeError, KeyError ) as error:
+                    print(f"WARNING: Expense record {index} Skipped: {error}")        
+
+            return expenses
+        except FileNotFoundError:
+
+            return[]
+        
+        except json.JSONDecodeError:
+            print("ERROR: Your expenses file is corrupted")
+            print("Please repair Or restore the file before continuing.")
+
+            raise
+
 
 def restore_expenses():
     backup_file = "data/backups/expenses_backup.json"
