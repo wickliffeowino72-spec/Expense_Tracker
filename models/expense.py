@@ -1,4 +1,6 @@
 from datetime import date
+from services.exceptions import InvalidExpenseAmount
+
 
 class Expense:
 
@@ -47,12 +49,18 @@ class Expense:
 
     @staticmethod
     def validate_amount(amount):
-        if not isinstance(amount,(int,float)):
-            raise ValueError("Expense amount must be Numeric.")
 
-        if amount <= 0 :
-            raise ValueError("Expense amount must be greater than zero.")
+        if not isinstance(amount, (int, float)):
+            raise InvalidExpenseAmount(
+                "Expense amount must be numeric."
+            )
 
+        if amount <= 0:
+            raise InvalidExpenseAmount(
+                "Expense amount must be greater than zero."
+        )
+
+    
     @staticmethod
     def validate_text(value, field_name):
 
