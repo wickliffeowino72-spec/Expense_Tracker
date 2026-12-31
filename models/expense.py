@@ -8,6 +8,19 @@ class Expense:
         self.description = description
         self.date = expense_date if expense_date else date.today().isoformat()
 
+    @property
+    def amount(self):
+        return self.__amount
+
+
+    @amount.setter
+    def amount(self, value):
+
+        self.validate_amount(value)
+
+        self.__amount = value
+
+
     def to_dict(self):
         return {
             "amount": self.amount,
@@ -60,3 +73,5 @@ class Expense:
 
         except ValueError:
             raise ValueError("Invalid expense date. Use YYYY-MM-DD.")   
+
+    
