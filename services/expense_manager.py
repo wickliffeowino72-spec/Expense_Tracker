@@ -1,3 +1,5 @@
+from services.exceptions import ExpenseNotFound
+
 class ExpenseManager:
 
     def __init__(self, expenses=None):
@@ -67,11 +69,15 @@ class ExpenseManager:
         return results 
            
     def remove_expense(self, index):
+       
        if 0 <= index < len(self.expenses):
            return self.expenses.pop(index)
 
-       return None
+       raise ExpenseNotFound (
+           f"No expense found at the postion {index + 1}."
+       )
 
+       
     def filter_by_date(self,target_date):
         results =[]
 

@@ -7,9 +7,14 @@ from reports.expense_report import generate_expense_report
 from reports.expense_report import export_expenses_to_csv
 from datetime import datetime
 
+from services.exceptions import (
+    InvalidExpenseAmount,
+    ExpenseNotFound
+)
+
 def show_message(message, message_type="INFO"):
     print("\n" + "-" * 50)
-    print(f"[{message_type}] {message}")
+    print(f"[{message_type}] {message}")    
     print("-" * 50)
 
 def show_dashboard(manager):
@@ -208,8 +213,13 @@ def main():
                 "Description"
             )
 
+            try:
+                expense = Expense(amount, category, description)
 
-            expense = Expense(amount, category, description)
+            except InvalidExpenseAmount as error:
+                show_message(str(error), "ERROR")
+                continue    
+
 
             manager.add_expense (expense)
             if save_expenses(manager.expenses):
@@ -280,8 +290,13 @@ def main():
 
                 index = get_valid_expense_number(manager)
 
-                removed = manager.remove_expense(index)
-                
+                try: 
+                    removed = manager.remove_expense(index)
+
+                except ExpenseNotFound  as error:
+                    show_message(str(error), "ERROR")
+                    continue
+
                 
                 if save_expenses(manager.expenses):
                         
