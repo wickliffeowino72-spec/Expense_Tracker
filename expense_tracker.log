@@ -1,0 +1,17 @@
+122027-01-02 10:33:59,436 - INFO - Expense Tracker started.
+2027-01-02 10:33:59,436 - WARNING - This is a warning message.
+2027-01-02 10:33:59,437 - ERROR - This is an error message.
+2027-01-02 10:42:54,137 - INFO - Expense Tracker started.
+2027-01-02 10:42:54,137 - WARNING - This is a warning message.
+2027-01-02 10:42:54,137 - ERROR - This is an error message.
+2027-01-02 10:49:59,495 - INFO - Expense Tracker started.
+2027-01-02 10:49:59,495 - WARNING - This is a warning message.
+2027-01-02 10:49:59,495 - ERROR - This is an error message.
+2027-01-02 10:57:38,395 - INFO - Expense Tracker started.
+2027-01-02 10:57:38,396 - WARNING - This is a warning message.
+2027-01-02 10:57:38,396 - ERROR - This is an error message.
+2027-01-02 10:58:13,422 - INFO - Expense added: 30000.0 | Transport | Fuel
+2027-01-02 11:05:45,366 - INFO - Expense Tracker started.
+2027-01-02 11:05:45,366 - WARNING - This is a warning message.
+2027-01-02 11:05:45,366 - ERROR - This is an error message.
+2027-01-02 11:06:29,129 - INFO - Expense deleted:2500.0 | transport | vacatio

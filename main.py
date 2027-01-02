@@ -1,5 +1,6 @@
 import json
 import math
+import logging
 from models.expense import Expense
 from services.expense_manager import ExpenseManager
 from services.storage import save_expenses, load_expenses, restore_expenses 
@@ -10,6 +11,11 @@ from datetime import datetime
 from services.exceptions import (
     InvalidExpenseAmount,
     ExpenseNotFound
+)
+logging.basicConfig(
+    filename="expense_tracker.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
 )
 
 def show_message(message, message_type="INFO"):
@@ -223,6 +229,12 @@ def main():
 
             manager.add_expense (expense)
             if save_expenses(manager.expenses):
+               logging.info(
+                   
+                 f"Expense added: {expense.amount} | "  
+                 f"{expense.category} | {expense.description}"
+
+               )
                show_message("Expense added successfully!", "SUCCESS")
 
             else:
@@ -299,6 +311,10 @@ def main():
 
                 
                 if save_expenses(manager.expenses):
+                        logging.info(
+                            f"Expense deleted: {removed.amount} | "
+                            f"{removed.category} | {removed.description}"
+                        )
                         
                         show_message(
                             f"Expense '{removed.description}' deleted successfully!", 

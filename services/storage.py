@@ -34,16 +34,13 @@ def save_expenses(expenses):
     try:
         data = [expense.to_dict() for expense in expenses]
 
-        
         with open(temporary_file, "w") as file:
             json.dump(data, file, indent=4)
             file.flush()
             os.fsync(file.fileno())
 
-        
         backup_expenses()
 
-        
         os.replace(temporary_file, original_file)
 
     except (OSError, BackupError) as error:
@@ -58,6 +55,8 @@ def save_expenses(expenses):
             pass
 
         return False
+    print("Expense saved successfully")
+    return True    
 
     
 def load_expenses():
