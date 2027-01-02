@@ -15,3 +15,6 @@
 2027-01-02 11:05:45,366 - WARNING - This is a warning message.
 2027-01-02 11:05:45,366 - ERROR - This is an error message.
 2027-01-02 11:06:29,129 - INFO - Expense deleted:2500.0 | transport | vacatio
+2027-01-02 11:24:00,383 - INFO - Expense backup created successfully!
+2027-01-02 11:24:00,384 - INFO - Expense added: 400000.0 | Matumizi | P.money
+2027-01-02 11:47:32,980 - INFO - Expense Tracker started sucessfully

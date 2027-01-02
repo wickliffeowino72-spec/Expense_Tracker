@@ -2,8 +2,8 @@ import json
 from models.expense import Expense
 import shutil
 import os
+import logging
 from services.exceptions import BackupError
-
 
 
 def backup_expenses():
@@ -13,16 +13,20 @@ def backup_expenses():
 
     try:
         if not os.path.exists(source):
+            logging.warning("No expense file found to back up")
             return True
 
         os.makedirs("data/backups", exist_ok=True)
 
         shutil.copy2(source, destination)
 
+        logging.info("Expense backup created successfully!")
         print("Expense backup created successfully!")
         return True
 
     except OSError as error:
+
+        logging.error(f"Expense backup failed: {error}")
         raise BackupError(
             f"Unable to create expense backup: {error}"
         ) from error
@@ -44,7 +48,9 @@ def save_expenses(expenses):
         os.replace(temporary_file, original_file)
 
     except (OSError, BackupError) as error:
-        
+
+        logging.error(f"Expenses saving failed : {error}")
+
         print(f"ERROR: Unable to save expenses: {error}")
 
         try:

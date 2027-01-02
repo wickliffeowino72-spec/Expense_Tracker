@@ -188,11 +188,17 @@ def main():
 
     try:
         manager = ExpenseManager(load_expenses())
+        logging.info("Expense Tracker started sucessfully")
 
     except json.JSONDecodeError:
+        logging.critical(
+            f"Expense Tracker could not start: {error}"
+        )
+
         print("Unable to start Expense Tracker.")
         print("Your expenses file is corrupted.")
         print("Please repair or restore your expense records.")
+        
         raise SystemExit(1)
 
     
